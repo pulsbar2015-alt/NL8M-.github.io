@@ -28,5 +28,18 @@
   </main>
 
   <script src="script.js"></script>
+
+<script>
+  document.querySelector(".notify").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    await fetch("/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    e.target.innerHTML = "<p>Thanks — we'll email once, at launch.</p>";
+  });
+</script>
 </body>
 </html>
